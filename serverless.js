@@ -38,8 +38,10 @@ module.exports = {
           {
             Effect: "Allow",
             Action: ["logs:StartQuery"],
-            Resource:
+            Resource: [
+              "arn:aws:logs:${self:provider.region}:${aws:accountId}:log-group:/aws/lambda/webhooks-*-lambda-${self:provider.stage}",
               "arn:aws:logs:${self:provider.region}:${aws:accountId}:log-group:/aws/lambda/webhooks-*-lambda-${self:provider.stage}:*"
+            ]
           }
         ]
       }
